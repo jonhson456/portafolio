@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Profesional | Ingeniería Mecatrónica, IA y Realidad Aumentada</title>
+    <meta name="description" content="Portafolio de ingeniería especializado en Automatización Industrial, Inteligencia Artificial aplicada, Sistemas SCADA y Laboratorios Inmersivos XR para Educación Superior.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════════════════════
+           DESIGN SYSTEM — TOKENS & VARIABLES
+           ═══════════════════════════════════════════════════════════════ */
+        :root {
+            --bg-deep: #050a18;
+            --bg-principal: #0a1128;
+            --bg-secundario: #111d3a;
+            --bg-card: #132043;
+            --bg-glass: rgba(17, 29, 58, 0.65);
+            --texto-principal: #f0f4ff;
+            --texto-secundario: #8b9cc7;
+            --texto-dimmed: #5a6d99;
+            --acento: #38bdf8;
+            --acento-secondary: #818cf8;
+            --acento-tertiary: #34d399;
+            --acento-warm: #f472b6;
+            --acento-hover: #0ea5e9;
+            --acento-glow: rgba(56, 189, 248, 0.25);
+            --borde: rgba(56, 108, 189, 0.18);
+            --borde-hover: rgba(56, 189, 248, 0.4);
+            --gradient-primary: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --gradient-warm: linear-gradient(135deg, #f472b6 0%, #818cf8 100%);
+            --gradient-green: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
+            --gradient-hero: linear-gradient(160deg, #0a1128 0%, #111d3a 30%, #0f2557 60%, #0a1128 100%);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --shadow-card: 0 8px 32px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.25);
+            --shadow-hover: 0 20px 50px rgba(0,0,0,0.5), 0 8px 20px rgba(56,189,248,0.12);
+            --shadow-glow: 0 0 40px rgba(56,189,248,0.15), 0 0 80px rgba(56,189,248,0.06);
+            --transition-smooth: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--texto-principal);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           ANIMATED BACKGROUND PARTICLES
+           ═══════════════════════════════════════════════════════════════ */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           REVEAL ANIMATIONS
+           ═══════════════════════════════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1), transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1), transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1), transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Delay utilities */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+
+        /* ═══════════════════════════════════════════════════════════════
+           STICKY NAVBAR
+           ═══════════════════════════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background-color: rgba(5, 10, 24, 0.8);
+            border-bottom: 1px solid var(--borde);
+            padding: 0 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        }
+
+        .navbar-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .navbar-logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            color: var(--texto-secundario);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .navbar-links a:hover {
+            color: var(--acento);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-links a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           HERO SECTION
+           ═══════════════════════════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--gradient-hero);
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.08;
+            filter: blur(2px);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero-glow-1 {
+            top: -100px;
+            right: -100px;
+            background: var(--acento);
+        }
+
+        .hero-glow-2 {
+            bottom: -200px;
+            left: -200px;
+            background: var(--acento-secondary);
+        }
+
+        .hero-glow-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--acento-warm);
+            width: 400px;
+            height: 400px;
+            opacity: 0.06;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 950px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--acento);
+            padding: 0.5rem 1.2rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--acento-tertiary);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 .gradient-text-warm {
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            color: var(--texto-secundario);
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            color: var(--texto-dimmed);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+        }
+
+        .hero-btn-primary {
+            background: var(--gradient-primary);
+            color: var(--bg-deep);
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.45);
+        }
+
+        .hero-btn-outline {
+            background: transparent;
+            color: var(--texto-principal);
+            border: 1px solid var(--borde);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-btn-outline:hover {
+            border-color: var(--acento);
+            color: var(--acento);
+            transform: translateY(-3px);
+            background: rgba(56, 189, 248, 0.06);
+        }
+
+        .hero-btn-xr {
+            background: var(--gradient-warm);
+            color: white;
+            box-shadow: 0 4px 20px rgba(244, 114, 182, 0.3);
+        }
+
+        .hero-btn-xr:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(244, 114, 182, 0.45);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--texto-dimmed);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--acento), transparent);
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           MAIN CONTENT
+           ═══════════════════════════════════════════════════════════════ */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           INTRODUCTION SECTION
+           ═══════════════════════════════════════════════════════════════ */
+        .introduccion {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--borde);
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            margin: 5rem 0;
+            overflow: hidden;
+        }
+
+        .introduccion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .introduccion h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .introduccion p {
+            color: var(--texto-secundario);
+            font-size: 1.1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .intro-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .intro-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--borde);
+            transition: var(--transition-smooth);
+        }
+
+        .intro-feature:hover {
+            border-color: var(--borde-hover);
+            background: rgba(56, 189, 248, 0.04);
+            transform: translateY(-3px);
+        }
+
+        .intro-feature-icon {
+            font-size: 2rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .intro-feature h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .intro-feature p {
+            font-size: 0.85rem;
+            color: var(--texto-dimmed);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           SECTION HEADERS
+           ═══════════════════════════════════════════════════════════════ */
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--acento);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-number::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background: var(--acento);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--texto-secundario);
+            font-size: 1.1rem;
+            max-width: 700px;
+        }
+
+        .linea-investigacion {
+            margin-bottom: 8rem;
+            scroll-margin-top: 90px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           PROJECT CARDS
+           ═══════════════════════════════════════════════════════════════ */
+        .grid-proyectos {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-proyectos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .proyecto-card {
+            background: var(--bg-card);
+            border: 1px solid var(--borde);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-card);
+        }
+
+        .proyecto-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--borde-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, var(--bg-card), transparent);
+            pointer-events: none;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .proyecto-card:hover .card-img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 2rem 2rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.3px;
+        }
+
+        .card-content p {
+            color: var(--texto-secundario);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            color: var(--acento);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: var(--transition-smooth);
+        }
+
+        .tech-tag:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .tech-tag.purple {
+            color: var(--acento-secondary);
+            background: rgba(129, 140, 248, 0.08);
+            border-color: rgba(129, 140, 248, 0.15);
+        }
+
+        .tech-tag.green {
+            color: var(--acento-tertiary);
+            background: rgba(52, 211, 153, 0.08);
+            border-color: rgba(52, 211, 153, 0.15);
+        }
+
+        .tech-tag.pink {
+            color: var(--acento-warm);
+            background: rgba(244, 114, 182, 0.08);
+            border-color: rgba(244, 114, 182, 0.15);
+        }
+
+        .caracteristicas-clave {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--borde);
+            list-style: none;
+        }
+
+        .caracteristicas-clave li {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            padding-left: 1.8rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .caracteristicas-clave li::before {
+            content: "▸";
+            color: var(--acento);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           SCADA IMAGE GALLERY (Full width showcase)
+           ═══════════════════════════════════════════════════════════════ */
+        .scada-gallery {
+            margin-top: 3rem;
+        }
+
+        .scada-gallery-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--texto-principal);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .scada-gallery-title span {
+            font-size: 0.75rem;
+            color: var(--acento);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            group: gallery;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--acento);
+            transform: scale(1.02);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(5,10,24,0.95), transparent);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.8rem;
+            color: var(--texto-secundario);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           FULLSCREEN IMAGE LIGHTBOX
+           ═══════════════════════════════════════════════════════════════ */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: rgba(5, 10, 24, 0.95);
+            backdrop-filter: blur(20px);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 92vh;
+            border-radius: var(--radius-md);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            border: 1px solid var(--borde);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--borde);
+            background: var(--bg-card);
+            color: var(--texto-principal);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox-close:hover {
+            border-color: var(--acento);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           XR MEGA SECTION (EXPANDED)
+           ═══════════════════════════════════════════════════════════════ */
+        .xr-mega-section {
+            position: relative;
+            margin-bottom: 8rem;
+            scroll-margin-top: 90px;
+        }
+
+        .xr-hero-banner {
+            position: relative;
+            width: calc(100% + 4rem);
+            margin-left: -2rem;
+            height: 500px;
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: -80px;
+        }
+
+        .xr-hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .xr-hero-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70%;
+            background: linear-gradient(to top, var(--bg-deep), transparent);
+        }
+
+        .xr-hero-badge-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .xr-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.15), rgba(129, 140, 248, 0.15));
+            border: 1px solid rgba(244, 114, 182, 0.3);
+            color: var(--acento-warm);
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(244, 114, 182, 0.15);
+            animation: glow-badge 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-badge {
+            from { box-shadow: 0 0 20px rgba(244, 114, 182, 0.15); }
+            to { box-shadow: 0 0 40px rgba(244, 114, 182, 0.3), 0 0 80px rgba(129, 140, 248, 0.1); }
+        }
+
+        .xr-main-card {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(160deg, var(--bg-card) 0%, #0f2557 40%, #1a1050 100%);
+            border: 2px solid rgba(129, 140, 248, 0.25);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 60px rgba(129, 140, 248, 0.08);
+        }
+
+        .xr-main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-warm);
+        }
+
+        .xr-header {
+            padding: 3.5rem 3.5rem 0;
+        }
+
+        .xr-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .xr-title .gradient-pink {
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .xr-description {
+            color: var(--texto-secundario);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 850px;
+            margin-bottom: 2rem;
+        }
+
+        .xr-tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Video Section inside XR */
+        .xr-video-section {
+            padding: 0 3.5rem 2rem;
+        }
+
+        .xr-video-label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--texto-principal);
+            margin-bottom: 1rem;
+        }
+
+        .xr-video-label .live-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ef4444;
+            animation: pulse-dot 1.5s ease-in-out infinite;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 2px solid rgba(129, 140, 248, 0.2);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            background-color: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Video Poster Fallback (clickable YouTube link) */
+        .video-wrapper {
+            width: 100%;
+        }
+
+        .video-poster-link {
+            display: block;
+            position: relative;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 2px solid rgba(129, 140, 248, 0.2);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .video-poster-link:hover {
+            border-color: #FF0000;
+            box-shadow: 0 12px 40px rgba(255, 0, 0, 0.15), 0 8px 30px rgba(0,0,0,0.4);
+            transform: translateY(-4px);
+        }
+
+        .video-poster-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .video-poster-link:hover .video-poster-img {
+            transform: scale(1.05);
+        }
+
+        .video-poster-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            transition: background 0.4s ease;
+        }
+
+        .video-poster-link:hover .video-poster-overlay {
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .video-play-btn {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+        }
+
+        .video-poster-link:hover .video-play-btn {
+            transform: scale(1.15);
+        }
+
+        .video-poster-text {
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+            background: rgba(255, 0, 0, 0.8);
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            transition: var(--transition-smooth);
+        }
+
+        .video-poster-link:hover .video-poster-text {
+            background: rgba(255, 0, 0, 1);
+        }
+
+        /* XR Feature Grid */
+        .xr-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 2.5rem 3.5rem 3.5rem;
+        }
+
+        .xr-feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--borde);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xr-feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            border-radius: 4px;
+            transition: height 0.5s ease;
+        }
+
+        .xr-feature-card:nth-child(1)::before { background: var(--acento); }
+        .xr-feature-card:nth-child(2)::before { background: var(--acento-secondary); }
+        .xr-feature-card:nth-child(3)::before { background: var(--acento-tertiary); }
+        .xr-feature-card:nth-child(4)::before { background: var(--acento-warm); }
+
+        .xr-feature-card:hover::before {
+            height: 100%;
+        }
+
+        .xr-feature-card:hover {
+            border-color: var(--borde-hover);
+            background: rgba(56, 189, 248, 0.04);
+            transform: translateY(-5px);
+        }
+
+        .xr-feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .xr-feature-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .xr-feature-card p {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* XR Image Gallery */
+        .xr-image-showcase {
+            padding: 0 3.5rem 2rem;
+        }
+
+        .xr-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .xr-showcase-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            aspect-ratio: 16/10;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .xr-showcase-item:hover {
+            border-color: var(--acento-secondary);
+            transform: scale(1.03);
+            box-shadow: 0 0 40px rgba(129, 140, 248, 0.15);
+        }
+
+        .xr-showcase-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .xr-showcase-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .xr-showcase-item .showcase-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(5,10,24,0.9), transparent);
+        }
+
+        .xr-showcase-item .showcase-label h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .xr-showcase-item .showcase-label p {
+            font-size: 0.78rem;
+            color: var(--texto-secundario);
+        }
+
+        /* XR Impact Metrics */
+        .xr-impact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 0 3.5rem 3rem;
+        }
+
+        .impact-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--borde);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .impact-card:hover {
+            border-color: var(--borde-hover);
+            transform: translateY(-3px);
+        }
+
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 0.3rem;
+        }
+
+        .impact-card:nth-child(1) .impact-number { color: var(--acento); }
+        .impact-card:nth-child(2) .impact-number { color: var(--acento-secondary); }
+        .impact-card:nth-child(3) .impact-number { color: var(--acento-tertiary); }
+        .impact-card:nth-child(4) .impact-number { color: var(--acento-warm); }
+
+        .impact-label {
+            font-size: 0.8rem;
+            color: var(--texto-dimmed);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════════════════════════ */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: var(--bg-secundario);
+            border-top: 1px solid var(--borde);
+            padding: 4rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-tagline {
+            color: var(--texto-dimmed);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+            background: var(--borde);
+            margin: 2rem 0;
+        }
+
+        .footer-copy {
+            color: var(--texto-dimmed);
+            font-size: 0.8rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════════════════════════ */
+        @media (max-width: 900px) {
+            .xr-header,
+            .xr-video-section,
+            .xr-features-grid,
+            .xr-image-showcase,
+            .xr-impact {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+
+            .xr-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-btn {
+                justify-content: center;
+            }
+
+            .introduccion {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .xr-header,
+            .xr-video-section,
+            .xr-features-grid,
+            .xr-image-showcase,
+            .xr-impact {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+
+            .xr-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           COUNTER ANIMATION
+           ═══════════════════════════════════════════════════════════════ */
+        .count-up {
+            display: inline-block;
+        }
+
+        /* Smooth hover glow for all interactive items */
+        @keyframes subtle-glow {
+            0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+            50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img src="" alt="Vista ampliada" id="lightbox-img">
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         NAVBAR
+         ═══════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-logo">⚡ Portafolio Técnico</div>
+            <ul class="navbar-links">
+                <li><a href="#sobre-mi">Inicio</a></li>
+                <li><a href="#automatizacion">SCADA</a></li>
+                <li><a href="#predictivo">IA Predictiva</a></li>
+                <li><a href="#plataformas-xr">Laboratorios XR</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════
+         HERO
+         ═══════════════════════════════════════ -->
+    <section class="hero" id="sobre-mi">
+        <img src="assets/img/hero_banner.png" class="hero-bg-image" alt="">
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="hero-glow hero-glow-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge reveal">
+                <span class="badge-dot"></span>
+                Disponible para nuevos proyectos
+            </div>
+            <h1 class="reveal delay-100">
+                Ingeniería <span class="gradient-text">Mecatrónica</span>,<br>
+                IA & <span class="gradient-text-warm">Realidad Aumentada</span>
+            </h1>
+            <p class="hero-description reveal delay-200">
+                Especialista en automatización industrial con Python, mantenimiento predictivo con inteligencia artificial y diseño de <strong style="color: var(--acento-warm)">laboratorios inmersivos XR</strong> para la educación superior técnica. Transformando la industria y la academia.
+            </p>
+
+            <div class="hero-stats reveal delay-300">
+                <div class="stat-item">
+                    <div class="stat-number count-up" data-target="6">0</div>
+                    <div class="stat-label">Años Experiencia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number count-up" data-target="12">0</div>
+                    <div class="stat-label">Proyectos Industriales</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number count-up" data-target="3">0</div>
+                    <div class="stat-label">Plataformas XR</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Pasión por Innovar</div>
+                </div>
+            </div>
+
+            <div class="hero-nav reveal delay-400">
+                <a href="#automatizacion" class="hero-btn hero-btn-primary">
+                    ⚙️ Sistemas SCADA
+                </a>
+                <a href="#predictivo" class="hero-btn hero-btn-outline">
+                    🧠 Mantenimiento IA
+                </a>
+                <a href="#plataformas-xr" class="hero-btn hero-btn-xr">
+                    🥽 Laboratorios XR
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <main>
+        <!-- ═══════════════════════════════════════
+             INTRODUCTION
+             ═══════════════════════════════════════ -->
+        <section class="introduccion reveal" id="intro">
+            <h2>Transformando la Educación y la Industria</h2>
+            <p>Este compendio de proyectos ilustra la convergencia entre la ingeniería de control de hardware industrial y el desarrollo de software avanzado. El objetivo principal radica en diseñar soluciones que no solo optimicen procesos operativos, sino que también <strong style="color: var(--acento)">transformen los métodos de transferencia de conocimiento técnico</strong> a través de plataformas virtuales de simulación de alta fidelidad.</p>
+            
+            <div class="intro-features">
+                <div class="intro-feature reveal delay-100">
+                    <div class="intro-feature-icon">🏭</div>
+                    <div>
+                        <h4>Automatización Industrial</h4>
+                        <p>SCADA, PLCs, Modbus TCP/IP y variadores de frecuencia con Python</p>
+                    </div>
+                </div>
+                <div class="intro-feature reveal delay-200">
+                    <div class="intro-feature-icon">🤖</div>
+                    <div>
+                        <h4>IA Aplicada</h4>
+                        <p>Machine Learning y NLP para diagnóstico y mantenimiento predictivo</p>
+                    </div>
+                </div>
+                <div class="intro-feature reveal delay-300">
+                    <div class="intro-feature-icon">🥽</div>
+                    <div>
+                        <h4>Realidad Aumentada/VR</h4>
+                        <p>Laboratorios inmersivos con Unity 3D, AR Foundation y Hand Tracking</p>
+                    </div>
+                </div>
+                <div class="intro-feature reveal delay-400">
+                    <div class="intro-feature-icon">🎓</div>
+                    <div>
+                        <h4>EdTech Superior</h4>
+                        <p>Plataformas educativas que reducen costos y eliminan riesgos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+             SECTION 1: SCADA & AUTOMATION
+             ═══════════════════════════════════════ -->
+        <section id="automatizacion" class="linea-investigacion">
+            <div class="section-header reveal">
+                <div class="section-number">01 — Línea de investigación</div>
+                <h2 class="section-title">Automatización Industrial y<br>Sistemas SCADA con Python</h2>
+                <p class="section-subtitle">Diseño e implementación de sistemas de supervisión, control y adquisición de datos construidos íntegramente en Python para entornos industriales reales.</p>
+            </div>
+
+            <div class="grid-proyectos">
+                <div class="proyecto-card reveal">
+                    <div class="card-img-container">
+                        <img src="assets/img/scada_modern.png" class="card-img" alt="Arquitectura SCADA">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>Arquitectura SCADA para Control Multiprocesos</h3>
+                            <p>Diseño y despliegue de interfaces de supervisión y adquisición de datos de alta velocidad para la monitorización integral de plantas de producción industrial en tiempo real.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Modbus TCP</span>
+                                <span class="tech-tag purple">OPC UA</span>
+                                <span class="tech-tag green">MySQL</span>
+                                <span class="tech-tag pink">Tkinter UI</span>
+                            </div>
+                        </div>
+                        <ul class="caracteristicas-clave">
+                            <li>Comunicación concurrente con PLCs Siemens LOGO! V8</li>
+                            <li>Monitoreo directo de variadores de frecuencia en tiempo real</li>
+                            <li>Interfaz gráfica personalizada con alarmas y históricos</li>
+                            <li>Gestión multi-thread para lectura simultánea de sensores</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proyecto-card reveal delay-200">
+                    <div class="card-img-container">
+                        <img src="assets/img/ai_predictive.png" class="card-img" alt="Telemetría Industrial">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>Gestión y Telemetría de Tableros Eléctricos</h3>
+                            <p>Sistema de adquisición de datos enfocado en la lectura analógica y digital de magnitudes eléctricas dentro de entornos industriales con registro persistente.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag green">SQL Databases</span>
+                                <span class="tech-tag">Industrial UI</span>
+                                <span class="tech-tag purple">Data Logging</span>
+                                <span class="tech-tag pink">Alarmas</span>
+                            </div>
+                        </div>
+                        <ul class="caracteristicas-clave">
+                            <li>Procesamiento de estados de relés y contactores</li>
+                            <li>Generación de históricos de fallas y consumo energético</li>
+                            <li>Dashboard con métricas de corriente, voltaje y potencia</li>
+                            <li>Exportación de reportes automatizados para mantenimiento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCADA Screenshots Gallery -->
+            <div class="scada-gallery reveal">
+                <div class="scada-gallery-title">
+                    📸 Capturas del Sistema SCADA en Producción
+                    <span>CLICK PARA AMPLIAR</span>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="assets/img/scada_trasilaje_1.jpg" alt="SCADA Trasilaje - Vista principal del sistema de control de silos y motores">
+                        <div class="gallery-overlay">
+                            <h4>Sistema SCADA — Trasilaje</h4>
+                            <p>Panel principal de control con 15+ motores, válvulas y sensores de presión monitoreados en tiempo real</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="assets/img/scada_trasilaje_2.jpg" alt="SCADA Trasilaje - Control de bypass y sensores">
+                        <div class="gallery-overlay">
+                            <h4>Bypass de Sensores & Roscas</h4>
+                            <p>Panel de control con bypass individual por motor, lectura de presión actual y selección de silos origen/destino</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="assets/img/scada_embolse.jpg" alt="SCADA Embolse - Sistema de envasado automatizado">
+                        <div class="gallery-overlay">
+                            <h4>Sistema SCADA — Embolse</h4>
+                            <p>Control completo de la línea de embolse con aspiración, selección de silos y monitoreo de presión neumática</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+             SECTION 2: AI PREDICTIVE MAINTENANCE
+             ═══════════════════════════════════════ -->
+        <section id="predictivo" class="linea-investigacion">
+            <div class="section-header reveal">
+                <div class="section-number">02 — Línea de investigación</div>
+                <h2 class="section-title">Mantenimiento Predictivo con<br>Inteligencia Artificial</h2>
+                <p class="section-subtitle">Algoritmos de detección temprana y agentes inteligentes para el diagnóstico industrial, reduciendo tiempos de paro y costos de mantenimiento correctivo.</p>
+            </div>
+
+            <div class="grid-proyectos">
+                <div class="proyecto-card reveal">
+                    <div class="card-img-container">
+                        <img src="assets/img/ai_predictive.png" class="card-img" alt="IA Diagnóstico Industrial">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>Asistente de Diagnóstico Industrial Inteligente</h3>
+                            <p>Integración de agentes de inteligencia artificial especializados para el soporte técnico operativo en la resolución de fallas de maquinaria con lenguaje natural.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag pink">Hugging Face</span>
+                                <span class="tech-tag purple">NLP</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag green">RAG</span>
+                            </div>
+                        </div>
+                        <ul class="caracteristicas-clave">
+                            <li>Modelo asistente "Mery" para consultas en lenguaje natural</li>
+                            <li>Respuestas contextualizadas basadas en telemetría histórica</li>
+                            <li>Interfaz conversacional integrada al sistema SCADA</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proyecto-card reveal delay-200">
+                    <div class="card-img-container">
+                        <img src="assets/img/scada_modern.png" class="card-img" alt="Anomalías Electroneumáticas">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>Modelado de Anomalías Electroneumáticas</h3>
+                            <p>Algoritmos de detección temprana de desgaste y desviaciones en ciclos neumáticos secuenciales continuos de alta velocidad con series temporales.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Machine Learning</span>
+                                <span class="tech-tag purple">Time Series</span>
+                                <span class="tech-tag green">Isolation Forest</span>
+                            </div>
+                        </div>
+                        <ul class="caracteristicas-clave">
+                            <li>Clasificación de fugas y fatiga antes del fallo catastrófico</li>
+                            <li>API REST de predicción con sistema de alertas tempranas</li>
+                            <li>Dashboard de salud de equipos con scoring de riesgo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+             SECTION 3: XR / AR MEGA SECTION
+             ═══════════════════════════════════════ -->
+        <section id="plataformas-xr" class="xr-mega-section">
+
+            <!-- XR Hero Banner -->
+            <div class="xr-hero-banner reveal-scale">
+                <img src="assets/img/ar_lab_hero.png" alt="Laboratorio de Realidad Aumentada">
+            </div>
+
+            <!-- Badge -->
+            <div class="xr-hero-badge-container reveal">
+                <div class="xr-badge">
+                    🎓 Solución Estrella para Educación Superior
+                </div>
+            </div>
+
+            <!-- Section Header -->
+            <div class="section-header reveal" style="text-align: center; margin-bottom: 2rem;">
+                <div class="section-number" style="justify-content: center;">03 — Proyecto Flagship</div>
+                <h2 class="section-title" style="max-width: 800px; margin: 0 auto 1rem;">
+                    Ecosistemas de <span style="background: var(--gradient-warm); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Realidad Aumentada</span> y Realidad Virtual
+                </h2>
+                <p class="section-subtitle" style="margin: 0 auto;">Framework modular de laboratorios de ingeniería virtuales que revolucionan la educación técnica superior eliminando riesgos y costos.</p>
+            </div>
+
+            <!-- Main XR Card -->
+            <div class="xr-main-card reveal">
+                
+                <div class="xr-header">
+                    <h3 class="xr-title">
+                        <span class="gradient-pink">XRMind:</span> Suite Global de<br>Laboratorios Inmersivos
+                    </h3>
+                    <p class="xr-description">
+                        Arquitectura de software de vanguardia orientada a visores autónomos (Meta Quest) y dispositivos móviles para la recreación interactiva tridimensional de prácticas avanzadas de <strong style="color: var(--acento-warm)">automatización eléctrica, neumática e hidráulica</strong>. Los estudiantes pueden cablear circuitos, programar PLCs virtuales y operar variadores de frecuencia en un entorno 100% seguro con la misma rigurosidad que un laboratorio físico.
+                    </p>
+                    <div class="xr-tech-stack">
+                        <span class="tech-tag pink">Unity 3D</span>
+                        <span class="tech-tag purple">AR Foundation</span>
+                        <span class="tech-tag">C# Scripting</span>
+                        <span class="tech-tag green">MediaPipe Tracking</span>
+                        <span class="tech-tag pink">Meta XR SDK</span>
+                        <span class="tech-tag purple">Canvas Scaler</span>
+                        <span class="tech-tag">ShaderGraph</span>
+                        <span class="tech-tag green">XR Interaction</span>
+                    </div>
+                </div>
+
+                <!-- Video Demo -->
+                <div class="xr-video-section">
+                    <div class="xr-video-label">
+                        <div class="live-dot"></div>
+                        Demostración en Vivo del Laboratorio XR
+                    </div>
+                    <div class="video-wrapper">
+                        <!-- YouTube Iframe (works when deployed on a web server) -->
+                        <div class="video-container" id="ytPlayer" style="display: none;">
+                            <iframe 
+                                id="ytIframe"
+                                src="https://www.youtube.com/embed/1CU5X3yJeV4" 
+                                title="Demostración Laboratorio XR - Realidad Aumentada" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <!-- Clickable Poster Fallback (always works) -->
+                        <a href="https://www.youtube.com/shorts/1CU5X3yJeV4" target="_blank" rel="noopener noreferrer" class="video-poster-link" id="videoPoster">
+                            <img src="https://img.youtube.com/vi/1CU5X3yJeV4/maxresdefault.jpg" alt="Demostración del Laboratorio XR" class="video-poster-img" onerror="this.src='assets/img/vr_factory_sim.png'">
+                            <div class="video-poster-overlay">
+                                <div class="video-play-btn">
+                                    <svg width="68" height="48" viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.6c-2.8.7-4.6 3.2-5.4 6.1C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 48 34 48 34 48s21.8 0 27.1-1.5c2.8-.7 4.6-3.2 5.4-6.1C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#FF0000"/><path d="M45 24L27 14v20" fill="#fff"/></svg>
+                                </div>
+                                <span class="video-poster-text">▶ Ver Demostración en YouTube</span>
+                            </div>
+                        </a>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- XR Image Showcase -->
+                <div class="xr-image-showcase">
+                    <div class="xr-showcase-grid">
+                        <div class="xr-showcase-item reveal-left" onclick="openLightbox(this)">
+                            <img src="assets/img/ar_lab_hero.png" alt="Laboratorio AR con hologramas">
+                            <div class="showcase-label">
+                                <h5>🔬 Laboratorio AR Interactivo</h5>
+                                <p>Hologramas 3D de motores eléctricos y PLCs en el aula</p>
+                            </div>
+                        </div>
+                        <div class="xr-showcase-item reveal-right" onclick="openLightbox(this)">
+                            <img src="assets/img/vr_factory_sim.png" alt="Simulación VR de planta industrial">
+                            <div class="showcase-label">
+                                <h5>🏭 Planta Virtual Completa</h5>
+                                <p>Fábrica digital con variadores y sistemas neumáticos funcionales</p>
+                            </div>
+                        </div>
+                        <div class="xr-showcase-item reveal-left delay-200" onclick="openLightbox(this)">
+                            <img src="assets/img/ar_hand_tracking.png" alt="Hand tracking para cableado virtual">
+                            <div class="showcase-label">
+                                <h5>✋ Hand Tracking Nativo</h5>
+                                <p>Conexionado intuitivo de circuitos mediante gestos naturales</p>
+                            </div>
+                        </div>
+                        <div class="xr-showcase-item reveal-right delay-200" onclick="openLightbox(this)">
+                            <img src="assets/img/xr_architecture.png" alt="Arquitectura del ecosistema XR">
+                            <div class="showcase-label">
+                                <h5>🧩 Aula Virtual Multijugador</h5>
+                                <p>Múltiples estudiantes interactuando simultáneamente en el laboratorio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="xr-features-grid">
+                    <div class="xr-feature-card reveal delay-100">
+                        <div class="xr-feature-icon">✋</div>
+                        <h4>Interacción Gestual Nativa</h4>
+                        <p>Tracking de manos en tiempo real via MediaPipe sin hardware externo, permitiendo conexionado intuitivo de circuitos eléctricos mediante gestos corporales naturales. Compatible con cámaras estándar y visores Meta Quest.</p>
+                    </div>
+                    <div class="xr-feature-card reveal delay-200">
+                        <div class="xr-feature-icon">📐</div>
+                        <h4>UI Adaptativa Universal</h4>
+                        <p>Sistema estructurado con Canvas Scaler dinámico que adapta la interfaz automáticamente a cualquier dispositivo estudiantil: smartphones, tablets, visores VR y pantallas de escritorio sin pérdida de funcionalidad.</p>
+                    </div>
+                    <div class="xr-feature-card reveal delay-300">
+                        <div class="xr-feature-icon">💾</div>
+                        <h4>Persistencia Lógica en C#</h4>
+                        <p>Motor robusto en C# que retiene de manera ininterrumpida el estado del cableado eléctrico interactuado. Los circuitos mantienen coherencia eléctrica simulada: cortocircuitos, sobrecargas y secuencias lógicas verificables.</p>
+                    </div>
+                    <div class="xr-feature-card reveal delay-400">
+                        <div class="xr-feature-icon">🔧</div>
+                        <h4>Simulador de Secuencias Industriales</h4>
+                        <p>Exploración interactiva 3D de variadores de frecuencia, relés, contactores y lógicas neumáticas funcionales bajo estándares industriales IEC. Simulación de circuitos de arranque estrella-delta y secuencias A+B+A−B−.</p>
+                    </div>
+                    <div class="xr-feature-card reveal delay-100">
+                        <div class="xr-feature-icon">🎯</div>
+                        <h4>Evaluación Automatizada</h4>
+                        <p>Sistema de calificación integrado que verifica automáticamente si el estudiante completó correctamente el circuito, con retroalimentación visual inmediata: conexiones correctas en verde, errores en rojo.</p>
+                    </div>
+                    <div class="xr-feature-card reveal delay-200">
+                        <div class="xr-feature-icon">🌐</div>
+                        <h4>Despliegue Multiplataforma</h4>
+                        <p>Una sola base de código desplegada en Android (AR), Meta Quest (VR), WebGL (navegador) e iOS. El framework modular permite agregar nuevas prácticas de laboratorio sin recompilar la aplicación completa.</p>
+                    </div>
+                </div>
+
+                <!-- Impact Metrics -->
+                <div class="xr-impact">
+                    <div class="impact-card reveal delay-100">
+                        <div class="impact-number count-up" data-target="95">0</div>
+                        <div class="impact-label">% Reducción de Riesgos</div>
+                    </div>
+                    <div class="impact-card reveal delay-200">
+                        <div class="impact-number count-up" data-target="70">0</div>
+                        <div class="impact-label">% Ahorro en Costos de Lab</div>
+                    </div>
+                    <div class="impact-card reveal delay-300">
+                        <div class="impact-number count-up" data-target="24">0</div>
+                        <div class="impact-label">Acceso 24/7 (Horas)</div>
+                    </div>
+                    <div class="impact-card reveal delay-400">
+                        <div class="impact-number count-up" data-target="5">0</div>
+                        <div class="impact-label">Plataformas Soportadas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════ -->
+    <footer>
+        <div class="footer-content reveal">
+            <div class="footer-logo">⚡ Portafolio de Ingeniería y Desarrollo Tecnológico</div>
+            <p class="footer-tagline">Innovación Industrial • Inteligencia Artificial Aplicada • Ecosistemas Educativos XR</p>
+            <div class="footer-divider"></div>
+            <p class="footer-copy">&copy; 2026 Portafolio Tecnológico Integrado. Desarrollado con enfoque en Innovación Industrial y EdTech Superior.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ═══════════════════════════════════════
+        // REVEAL ON SCROLL (IntersectionObserver)
+        // ═══════════════════════════════════════
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealClasses = ['.reveal', '.reveal-left', '.reveal-right', '.reveal-scale'];
+            const allReveals = document.querySelectorAll(revealClasses.join(', '));
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            allReveals.forEach(el => observer.observe(el));
+
+            // ═══════════════════════════════════════
+            // COUNT-UP ANIMATION
+            // ═══════════════════════════════════════
+            const counters = document.querySelectorAll('.count-up');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        if (isNaN(target)) return;
+                        let current = 0;
+                        const increment = target / 60;
+                        const update = () => {
+                            current += increment;
+                            if (current < target) {
+                                entry.target.textContent = Math.floor(current);
+                                requestAnimationFrame(update);
+                            } else {
+                                entry.target.textContent = target;
+                            }
+                        };
+                        update();
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(c => counterObserver.observe(c));
+
+            // ═══════════════════════════════════════
+            // NAVBAR SCROLL EFFECT
+            // ═══════════════════════════════════════
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // ═══════════════════════════════════════
+            // BACKGROUND PARTICLES
+            // ═══════════════════════════════════════
+            const particleContainer = document.getElementById('particles');
+            const colors = ['rgba(56,189,248,0.3)', 'rgba(129,140,248,0.25)', 'rgba(52,211,153,0.2)', 'rgba(244,114,182,0.2)'];
+            
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 1;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                particle.style.animationDelay = (Math.random() * 20) + 's';
+                particleContainer.appendChild(particle);
+            }
+        });
+
+        // ═══════════════════════════════════════
+        // LIGHTBOX FUNCTIONS
+        // ═══════════════════════════════════════
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            if (!img) return;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // ═══════════════════════════════════════
+        // SMART VIDEO: iframe on server, poster on local
+        // ═══════════════════════════════════════
+        (function() {
+            const isServed = window.location.protocol === 'https:' || window.location.protocol === 'http:';
+            const ytPlayer = document.getElementById('ytPlayer');
+            const poster = document.getElementById('videoPoster');
+            
+            if (isServed && ytPlayer && poster) {
+                // On a web server: show iframe, hide poster
+                ytPlayer.style.display = 'block';
+                poster.style.display = 'none';
+            }
+            // On local file: poster is already visible, iframe is hidden
+        })();
+    </script>
+</body>
+</html>
